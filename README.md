@@ -45,6 +45,7 @@ DIPLOMA/
 1) Откройте терминал в корне проекта (там, где лежит `requirements.txt`).
 2) Установите зависимости:
 ```bash
+.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
 Настройка конфигурации
