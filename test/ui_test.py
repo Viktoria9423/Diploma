@@ -9,10 +9,8 @@ from pages.MainPage import MainPage
 def auth_test(browser):
     main_page = MainPage(browser)
 
-    with allure.step("Проверить, что после логина мы попали в приложение YoNote (не на страницу логина)"):
-        current_url = main_page.get_current_url()
-        assert "yonote.ru" in current_url
-        assert "auth.yonote.ru" not in current_url
+    with allure.step("Проверить, что URL заканчивается на /home"):
+        assert main_page.get_current_url().endswith("home")
 
 
 @pytest.mark.ui
@@ -24,6 +22,7 @@ def search_page_test(browser):
 
     with allure.step("Проверить, что элемент отображается на странице"):
         assert search_page.is_displayed()
+
 
 @pytest.mark.ui
 @allure.title("Создание новой коллекции")
@@ -37,6 +36,7 @@ def create_new_collection_test(browser):
 
     main_page.delete_collection()
 
+
 @pytest.mark.ui
 @allure.title("Создание нового документа")
 @allure.story("Создание новой сущности")
@@ -45,10 +45,11 @@ def create_document_test(browser):
     main_page = MainPage(browser)
     main_page.create_collection()
     result = main_page.create_document()
-    
+
     with allure.step("Проверить, что документ создан"):
         assert result.is_displayed()
     main_page.delete_collection()
+
 
 @pytest.mark.ui
 @allure.title("Удаление коллекции")
